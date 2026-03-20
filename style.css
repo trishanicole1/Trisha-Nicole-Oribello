@@ -1,0 +1,347 @@
+/* =====================================================
+   RESET & BASE
+   ===================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #fefce8; /* light pastel yellow */
+  color: #3f3a1d;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #facc15;
+  letter-spacing: -0.5px;
+}
+
+header p {
+  font-size: 0.875rem;
+  color: #a16207;
+  margin-top: 4px;
+}
+
+/* =====================================================
+   CARD CONTAINER
+   ===================================================== */
+.card {
+  background: #fef9c3;
+  border-radius: 20px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 8px 30px rgba(250, 204, 21, 0.2);
+}
+
+/* =====================================================
+   SEARCH ROW
+   ===================================================== */
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+
+input[type="text"] {
+  flex: 1;
+  background: #fefce8;
+  border: 1.5px solid #fde68a;
+  border-radius: 10px;
+  padding: 11px 14px;
+  color: #3f3a1d;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="text"]:focus {
+  border-color: #facc15;
+}
+
+input[type="text"]::placeholder {
+  color: #d4c48a;
+}
+
+button {
+  background: #fde68a;
+  color: #78350f;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+
+button:hover {
+  background: #fef08a;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* =====================================================
+   LOADING STATE
+   ===================================================== */
+#loading {
+  display: none;
+  text-align: center;
+  padding: 1.5rem 0;
+  color: #a16207;
+  font-size: 14px;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #fde68a;
+  border-top-color: #facc15;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin: 0 auto 8px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================================
+   ERROR STATE
+   ===================================================== */
+#error {
+  display: none;
+  background: rgba(250, 204, 21, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: #b45309;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* =====================================================
+   RESULT PANEL
+   ===================================================== */
+#result {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* City + Icon row */
+.weather-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+}
+
+.city-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #3f3a1d;
+}
+
+.country {
+  font-size: 0.9rem;
+  color: #a16207;
+  margin-top: 2px;
+}
+
+.weather-icon {
+  width: 72px;
+  height: 72px;
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.3));
+}
+
+/* Temperature */
+.temp-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.temp-main {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #facc15;
+  line-height: 1;
+}
+
+.temp-unit {
+  font-size: 1.2rem;
+  color: #a16207;
+  margin-bottom: 8px;
+}
+
+.description {
+  font-size: 14px;
+  color: #a16207;
+  text-transform: capitalize;
+  margin-bottom: 1.4rem;
+}
+
+/* =====================================================
+   STATS GRID
+   ===================================================== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat {
+  background: #fefce8;
+  border-radius: 12px;
+  padding: 12px 10px;
+  text-align: center;
+  border: 1px solid #fde68a;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #d4c48a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #3f3a1d;
+}
+
+.stat-unit {
+  font-size: 11px;
+  color: #a16207;
+}
+
+/* =====================================================
+   DIVIDER
+   ===================================================== */
+.divider {
+  border: none;
+  border-top: 1px solid #fde68a;
+  margin: 1.4rem 0;
+}
+
+/* =====================================================
+   WEBHOOK LOG
+   ===================================================== */
+.webhook-section {
+  margin-top: 0.2rem;
+}
+
+.webhook-label {
+  font-size: 11px;
+  color: #d4c48a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #facc15;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+#webhook-log {
+  background: #fefce8;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  color: #78350f;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+footer {
+  margin-top: 1.5rem;
+  font-size: 12px;
+  color: #d4c48a;
+  text-align: center;
+}
+
+footer a {
+  color: #facc15;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 480px) {
+  body {
+    padding: 1rem;
+    justify-content: flex-start;
+    padding-top: 2rem;
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+
+  .temp-main {
+    font-size: 2.8rem;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

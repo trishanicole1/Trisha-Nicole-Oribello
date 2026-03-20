@@ -1,0 +1,133 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Dashboard — Lab Work 1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ───────────────────────────────────────────
+       HEADER
+  ─────────────────────────────────────────────── -->
+  <header>
+    <h1>&#9729; Weather Dashboard</h1>
+    <p>Lab Work 1 — AJAX + Webhook Integration</p>
+  </header>
+
+  <!-- ───────────────────────────────────────────
+       MAIN CARD
+  ─────────────────────────────────────────────── -->
+  <div class="card">
+
+    <!-- Search Row -->
+    <div class="search-row">
+      <input
+        type="text"
+        id="city-input"
+        placeholder="Enter city name (e.g. Manila)..."
+        onkeydown="if(event.key==='Enter') getWeather()"
+        autofocus
+      />
+      <button onclick="getWeather()">Search</button>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loading">
+      <div class="spinner"></div>
+      Fetching weather data...
+    </div>
+
+    <!-- Error State -->
+    <div id="error"></div>
+
+    <!-- Result Panel (hidden until data loads) -->
+    <div id="result">
+
+      <!-- City + Icon -->
+      <div class="weather-top">
+        <div>
+          <div class="city-name" id="city-name"></div>
+          <div class="country"   id="country"></div>
+        </div>
+        <img id="weather-icon" class="weather-icon" src="" alt="weather icon" />
+      </div>
+
+      <!-- Temperature -->
+      <div class="temp-row">
+        <span class="temp-main" id="temp"></span>
+        <span class="temp-unit">°C</span>
+      </div>
+      <div class="description" id="description"></div>
+
+      <!-- Stats Grid -->
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Humidity</div>
+          <div class="stat-value">
+            <span id="humidity"></span><span class="stat-unit">%</span>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Wind</div>
+          <div class="stat-value">
+            <span id="wind"></span><span class="stat-unit"> km/h</span>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Feels Like</div>
+          <div class="stat-value">
+            <span id="feels-like"></span><span class="stat-unit">°C</span>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Pressure</div>
+          <div class="stat-value">
+            <span id="pressure"></span><span class="stat-unit"> hPa</span>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Visibility</div>
+          <div class="stat-value">
+            <span id="visibility"></span><span class="stat-unit"> km</span>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Cloudiness</div>
+          <div class="stat-value">
+            <span id="clouds"></span><span class="stat-unit">%</span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Webhook Activity Log -->
+      <div class="webhook-section">
+        <div class="webhook-label">
+          <div class="dot"></div>
+          Webhook Event Log
+        </div>
+        <div id="webhook-log">
+          <span class="empty-log">No events yet. Search a city to trigger a webhook POST.</span>
+        </div>
+      </div>
+
+    </div><!-- /#result -->
+
+  </div><!-- /.card -->
+
+  <!-- ───────────────────────────────────────────
+       FOOTER
+  ─────────────────────────────────────────────── -->
+  <footer>
+    Data from
+    <a href="https://openweathermap.org" target="_blank">OpenWeatherMap API</a>
+    &nbsp;·&nbsp; Lab Work 1 &nbsp;·&nbsp; AJAX / Webhooks
+  </footer>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
